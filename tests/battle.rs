@@ -140,10 +140,7 @@ fn missing_checksum_emits_no_facts() {
 
 #[test]
 fn unknown_sentence_is_rejected() {
-    match lift_sentence(
-        "nmea1",
-        "$GPVHW,100.5,T,105.5,M,10.5,N,19.4,K*4F",
-    ) {
+    match lift_sentence("nmea1", "$GPVHW,100.5,T,105.5,M,10.5,N,19.4,K*4F") {
         Lifted::Rejected(Reject::UnknownSentence(id)) => assert_eq!(id, "VHW"),
         other => panic!("{other:?}"),
     }
